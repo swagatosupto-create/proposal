@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Madam Ji</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,#14000c,#000);
+  color:#fff;
+  overflow:hidden;
+  text-align:center;
+}
+
+/* Sections */
+.section{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+}
+.section.active{display:block}
+
+/* Buttons */
+button{
+  background:linear-gradient(135deg,#ff3b6f,#b3003c);
+  border:none;
+  padding:14px 32px;
+  border-radius:30px;
+  color:#fff;
+  font-size:18px;
+  margin:15px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,100,.6);
+  transition:transform .3s;
+}
+button:hover{transform:scale(1.08)}
+
+#yesBtn{font-size:20px}
+#noBtn{background:#333;position:relative}
+
+/* Typing */
+#typing{
+  max-width:700px;
+  margin:40px auto;
+  font-size:19px;
+  line-height:1.9;
+  white-space:pre-line;
+  min-height:240px;
+}
+
+/* Heart */
+.heart{
+  font-size:82px;
+  animation:beat 1.4s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+
+/* Ring (realistic feel) */
+.ring-wrap{
+  margin-top:30px;
+  animation:fadeUp 2s ease forwards;
+}
+.ring{
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  border:4px solid gold;
+  margin:0 auto;
+  position:relative;
+  box-shadow:0 0 35px gold;
+}
+.ring:after{
+  content:"";
+  width:22px;
+  height:22px;
+  background:gold;
+  border-radius:50%;
+  position:absolute;
+  top:-12px;
+  left:50%;
+  transform:translateX(-50%);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Sparkles */
+.sparkle{
+  position:fixed;
+  font-size:18px;
+  animation:spark 2s linear forwards;
+}
+@keyframes spark{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(2) translateY(-80px)}
+}
+
+/* Fireworks */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/06/audio_9b0c7e2b5c.mp3">
+</audio>
+
+<!-- Whisper -->
+<audio id="whisper">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c8cfe77b1.mp3">
+</audio>
+
+<canvas id="fw"></canvas>
+
+<!-- S1 -->
+<div class="section active" id="s1">
+  <h1>Madam Ji…</h1>
+  <p>Please read this slowly.</p>
+  <button onclick="next(2)">Continue</button>
+</div>
+
+<!-- S2 -->
+<div class="section" id="s2">
+  <div id="typing"></div>
+  <button onclick="next(3)">I feel this…</button>
+</div>
+
+<!-- S3 -->
+<div class="section" id="s3">
+  <div class="heart">❤️</div>
+  <p>My heart knows only one direction.</p>
+  <button onclick="next(4)">Go on…</button>
+</div>
+
+<!-- S4 -->
+<div class="section" id="s4">
+  <h2>Madam Ji…</h2>
+  <h1>Will you be mine?</h1>
+  <button id="yesBtn" onclick="yes()">YES</button>
+  <button id="noBtn" onmouseover="runAway()">NO</button>
+</div>
+
+<!-- YES -->
+<div class="section" id="yes">
+  <p style="opacity:.8">He stands still… holding a ring meant only for you</p>
+  <div class="ring-wrap">
+    <div class="ring"></div>
+  </div>
+  <h1>She said YES ❤️</h1>
+</div>
+
+<script>
+/* Navigation */
+function next(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  if(n===2){whisper.play();type()}
+}
+
+/* Typing (human speed) */
+const text=`Somewhere between ordinary days
+and quiet moments…
+
+you became my safe place.
+
+I don’t promise perfection,
+but I promise a heart
+that chooses you,
+every single day.`;
+
+let i=0;
+function type(){
+  if(i<text.length){
+    typing.innerHTML+=text[i];
+    let d=80;
+    if(",.".includes(text[i]))d=320;
+    if(text[i]==="\n")d=650;
+    i++;
+    setTimeout(type,d);
+  }
+}
+
+/* NO move, YES grow */
+let scale=1;
+function runAway(){
+  noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*120-60}px)`;
+  scale+=0.14;
+  yesBtn.style.transform=`scale(${scale})`;
+}
+
+/* YES action */
+function yes(){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('yes').classList.add('active');
+  sparkles();
+  fireworks();
+}
+
+/* Sparkles */
+function sparkles(){
+  for(let i=0;i<90;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
+  }
+}
+
+/* Fireworks (animated burst) */
+const c=document.getElementById("fw"),x=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+function fireworks(){
+  for(let i=0;i<120;i++){
+    setTimeout(()=>{
+      x.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+      x.beginPath();
+      x.arc(Math.random()*c.width,Math.random()*c.height/2,3,0,Math.PI*2);
+      x.fill();
+    },i*15);
+  }
+}
+</script>
+
+</body>
+</html>
